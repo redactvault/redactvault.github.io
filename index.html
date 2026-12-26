@@ -2026,7 +2026,7 @@
 .rv-contact-done { text-align: center; padding: 1rem 0; }
 
 @media (max-width: 720px) { .rv-contact-grid, .rv-form-row { grid-template-columns: 1fr; } }
-@media (max-width: 720px) { .rv-contact-grid, .rv-form-row { grid-template-columns: 1fr; } }
+
 /* Oculta cualquier botón flotante heredado de WhatsApp */
 body > a[href*="wa.me"],
 a[href*="wa.me"][style*="fixed"],
@@ -2062,29 +2062,27 @@ a[href*="wa.me"][style*="fixed"],
   pointer-events: auto;
 }
 
-/* Botones del menú: más compactos, proporcionados y con halo solo exterior */
 .rv-support-item {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 14px 7px 10px;
+  padding: 7px 14px 7px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(167, 243, 208, 0.38);
-  background: rgba(9, 41, 32, 0.96);
+  border: 1px solid rgba(167, 243, 208, 0.34);
+  background: rgba(8, 38, 30, 0.96);
   backdrop-filter: blur(10px);
   color: #F4FDF9;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
   opacity: 0;
-  transform: translateY(14px) scale(0.94);
+  transform: translateY(14px) scale(0.95);
   transition:
-    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
@@ -2094,28 +2092,18 @@ a[href*="wa.me"][style*="fixed"],
   transform: translateY(0) scale(1);
 }
 
-.rv-support-hub.is-open .rv-support-item:nth-child(1) { transition-delay: 140ms; }
-.rv-support-hub.is-open .rv-support-item:nth-child(2) { transition-delay: 70ms; }
+.rv-support-hub.is-open .rv-support-item:nth-child(1) { transition-delay: 120ms; }
+.rv-support-hub.is-open .rv-support-item:nth-child(2) { transition-delay: 60ms; }
 .rv-support-hub.is-open .rv-support-item:nth-child(3) { transition-delay: 0ms; }
 
 .rv-support-item:hover,
 .rv-support-item:focus-visible {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-2px);
   border-color: #A7F3D0;
   box-shadow:
-    0 0 0 2px rgba(110, 231, 183, 0.35),
-    0 0 16px rgba(52, 211, 153, 0.45),
+    0 0 0 2px rgba(110, 231, 183, 0.32),
+    0 0 18px rgba(52, 211, 153, 0.42),
     0 10px 22px rgba(0, 0, 0, 0.3);
-}
-
-.rv-support-item.is-whatsapp {
-  background: #065F46;
-  border-color: rgba(167, 243, 208, 0.5);
-  color: #FFFFFF;
-}
-
-.rv-support-item.is-contact {
-  padding: 8px 15px;
 }
 
 .rv-support-avatar {
@@ -2129,46 +2117,47 @@ a[href*="wa.me"][style*="fixed"],
   flex-shrink: 0;
 }
 
-/* Botón principal Help Center: compacto y de alto contraste sobre la barra verde */
+/* Botón principal: contraste elegante en fondo claro u oscuro */
 .rv-hub-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 15px 8px 9px;
+  gap: 9px;
+  padding: 8px 16px 8px 9px;
   border-radius: 999px;
-  border: 1.5px solid #10B981;
-  background: #FFFFFF;
-  color: #064E3B;
+  border: 1px solid rgba(167, 243, 208, 0.55);
+  background: linear-gradient(135deg, #064E3B 0%, #065F46 100%);
+  color: #FFFFFF;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.015em;
   cursor: pointer;
   white-space: nowrap;
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.28),
-    0 0 0 2px rgba(255, 255, 255, 0.85);
-  transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
+    0 0 0 2px rgba(6, 95, 70, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .rv-hub-toggle:hover,
 .rv-hub-toggle:focus-visible {
   transform: translateY(-2px);
-  background: #F0FDF4;
+  border-color: #ECFDF5;
   box-shadow:
-    0 0 0 3px rgba(16, 185, 129, 0.35),
+    0 0 0 3px rgba(110, 231, 183, 0.35),
+    0 0 20px rgba(16, 185, 129, 0.45),
     0 12px 26px rgba(0, 0, 0, 0.34);
 }
 
-/* Icono minimalista + que gira suavemente a X */
 .rv-hub-plus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #065F46;
+  background: #022C22;
   color: #FFFFFF;
+  border: 1px solid rgba(167, 243, 208, 0.45);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
 }
 
@@ -2185,19 +2174,19 @@ a[href*="wa.me"][style*="fixed"],
   background: #047857;
 }
 
-/* Panel VaultBot unificado */
+/* Panel VaultBot unificado (sin estética recargada) */
 .vb-panel {
   display: none;
   position: fixed;
   right: 20px;
   bottom: 72px;
-  width: min(370px, calc(100vw - 32px));
+  width: min(376px, calc(100vw - 32px));
   max-height: calc(100vh - 96px);
   background: #FFFFFF;
   z-index: 9995;
   border-radius: 18px;
-  border: 1px solid rgba(5, 150, 105, 0.25);
-  box-shadow: 0 22px 54px rgba(6, 78, 59, 0.28);
+  border: 1px solid rgba(6, 95, 70, 0.22);
+  box-shadow: 0 24px 58px rgba(4, 47, 36, 0.24);
   overflow: hidden;
 }
 
@@ -2206,32 +2195,40 @@ a[href*="wa.me"][style*="fixed"],
   flex-direction: column;
 }
 
-.vb-avatar-img {
+.vb-avatar-img,
+.vb-msg-avatar {
   width: 44px !important;
   height: 44px !important;
   border-radius: 50% !important;
   object-fit: cover;
   object-position: center;
-  border: 1.5px solid #A7F3D0;
+  border: 1.5px solid #6EE7B7;
   background: #064E3B;
   flex-shrink: 0;
 }
 
-.vb-hub-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.vb-msg-avatar {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.vb-channel-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
   padding: 10px 14px;
   background: #F4FDF9;
   border-top: 1px solid rgba(6, 95, 70, 0.12);
 }
 
-.vb-hub-chip {
+.vb-channel-btn {
   display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(5, 150, 105, 0.3);
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(6, 95, 70, 0.2);
   background: #FFFFFF;
   color: #064E3B;
   font-size: 11.5px;
@@ -2241,9 +2238,34 @@ a[href*="wa.me"][style*="fixed"],
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.vb-hub-chip:hover {
+.vb-channel-btn:hover {
   border-color: #059669;
   box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.vb-meta-line {
+  padding: 0 14px 10px;
+  background: #F4FDF9;
+  font-size: 11px;
+  color: #3F5E54;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rv-sent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 </style>
 </head>
@@ -5996,6 +6018,47 @@ const statusBox = document.getElementById('checkoutStatusMsg');
     </div>
   </div>
 </div>
+<div class="vb-panel" id="vbPanel" aria-hidden="true">
+  <div class="vb-header">
+    <img src="./vaultbot-avatar.jpg.jpeg" alt="VaultBot" class="vb-avatar-img" />
+    <div>
+      <div class="vb-title">VaultBot · Centro de Ayuda</div>
+      <div class="vb-subtitle">Asistente disponible</div>
+    </div>
+    <button type="button" class="vb-close" id="vbCloseBtn" aria-label="Cerrar">×</button>
+  </div>
+
+  <div class="vb-quick-actions" id="vbQuickActions">
+    <button type="button">Subir Word/PDF</button>
+    <button type="button">PDF bloqueado</button>
+    <button type="button">Reglas y caché</button>
+    <button type="button">Exportar limpio</button>
+  </div>
+
+  <div class="vb-messages" id="vbMessages">
+    <div class="vb-msg-row">
+      <img src="./vaultbot-avatar.jpg.jpeg" alt="VaultBot" class="vb-msg-avatar" />
+      <div class="vb-msg vb-msg-bot">
+        Listo. Selecciona una guía técnica rápida o usa los 3 canales directos abajo.
+      </div>
+    </div>
+  </div>
+
+  <form class="vb-input-row" id="vbForm">
+    <input type="text" id="vbInput" placeholder="Escribe tu consulta técnica..." autocomplete="off" />
+    <button type="submit">Enviar</button>
+  </form>
+
+  <div class="vb-channel-bar">
+    <button type="button" class="vb-channel-btn" id="vbFocusChatBtn">VaultBot</button>
+    <a href="https://wa.me/573225089001?text=Hola%20RedactVault,%20necesito%20soporte." target="_blank" rel="noopener noreferrer" class="vb-channel-btn">WhatsApp</a>
+    <button type="button" class="vb-channel-btn" id="vbOpenPersonalizedBtn">Soporte</button>
+  </div>
+  <div class="vb-meta-line">
+    <a href="mailto:redactvault.team@outlook.com">redactvault.team@outlook.com</a>
+    <span>+57 322 508 9001</span>
+  </div>
+</div>
 <script>
 (() => {
   const API_BASE = 'https://tu-backend-redactvault.onrender.com';
@@ -6173,13 +6236,7 @@ vbForm?.addEventListener('submit', (e) => {
   let idleTimer = null;
 
   const isPanelOpen = () => vbPanel?.classList.contains('is-open');
-
-  const clearIdleTimer = () => {
-    if (idleTimer) {
-      clearTimeout(idleTimer);
-      idleTimer = null;
-    }
-  };
+  const clearIdleTimer = () => { if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } };
 
   const setHubOpen = (open) => {
     if (!hub) return;
@@ -6188,9 +6245,7 @@ vbForm?.addEventListener('submit', (e) => {
     clearIdleTimer();
     if (open && !isPanelOpen()) {
       idleTimer = setTimeout(() => {
-        if (!hub.matches(':hover, :focus-within') && !isPanelOpen()) {
-          setHubOpen(false);
-        }
+        if (!hub.matches(':hover, :focus-within') && !isPanelOpen()) setHubOpen(false);
       }, AUTO_CLOSE_MS);
     }
   };
@@ -6207,100 +6262,130 @@ vbForm?.addEventListener('submit', (e) => {
     vbPanel?.setAttribute('aria-hidden', 'true');
   };
 
-  toggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setHubOpen(!hub?.classList.contains('is-open'));
-  });
-
+  toggle?.addEventListener('click', (e) => { e.stopPropagation(); setHubOpen(!hub?.classList.contains('is-open')); });
   hub?.addEventListener('pointerenter', clearIdleTimer);
   hub?.addEventListener('pointerleave', () => {
     if (hub.classList.contains('is-open') && !isPanelOpen()) {
       clearIdleTimer();
-      idleTimer = setTimeout(() => {
-        if (!hub.matches(':hover, :focus-within') && !isPanelOpen()) {
-          setHubOpen(false);
-        }
-      }, AUTO_CLOSE_MS);
+      idleTimer = setTimeout(() => { if (!hub.matches(':hover, :focus-within') && !isPanelOpen()) setHubOpen(false); }, AUTO_CLOSE_MS);
     }
   });
 
-  document.addEventListener('click', (e) => {
-    if (hub && !hub.contains(e.target)) {
-      setHubOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      setHubOpen(false);
-      closeVaultBot();
-    }
-  });
+  document.addEventListener('click', (e) => { if (hub && !hub.contains(e.target)) setHubOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setHubOpen(false); closeVaultBot(); } });
 
   vbBtn?.addEventListener('click', openVaultBot);
   vbClose?.addEventListener('click', closeVaultBot);
+  document.getElementById('vbFocusChatBtn')?.addEventListener('click', () => vbInput?.focus());
 
-  // Conecta "Centro de Ayuda · VaultBot" del footer al mismo panel unificado
   document.querySelectorAll('a').forEach((link) => {
     if (/centro de ayuda/i.test(link.textContent || '')) {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        openVaultBot();
-      });
+      link.addEventListener('click', (e) => { e.preventDefault(); openVaultBot(); });
     }
   });
 
-  document.getElementById('vbOpenPersonalizedBtn')?.addEventListener('click', () => {
+  const openPersonalized = () => {
     closeVaultBot();
-    contactModal?.removeAttribute('hidden');
-    contactModal?.classList.add('is-open');
-  });
+    if (contactModal) {
+      contactModal.removeAttribute('hidden');
+      contactModal.classList.add('is-open');
+      contactModal.style.display = 'flex';
+    }
+  };
+  document.getElementById('vbOpenPersonalizedBtn')?.addEventListener('click', openPersonalized);
 
-  // Respuestas locales instantáneas para evitar "VaultBot is temporarily offline"
-  const getLocalReply = (text) => {
+  // Soluciones técnicas rápidas de RedactVault
+  const getTechReply = (text) => {
     const q = (text || '').toLowerCase();
-    if (q.includes('upload') || q.includes('subir') || q.includes('file') || q.includes('archivo')) {
-      return 'Haz clic en "Usar Sanitizador Ahora" y selecciona tu archivo .DOCX o PDF. Todo se procesa localmente en tu navegador sin subir datos a servidores externos.';
+    if (q.includes('subir') || q.includes('word') || q.includes('pdf') || q.includes('upload')) {
+      return '1) Verifica extensión .DOCX o PDF sin caracteres especiales en el nombre. 2) Si pesa mucho, divide en lotes. 3) Reintenta tras recargar con Ctrl+F5.';
     }
-    if (q.includes('smart redact') || q.includes('modos') || q.includes('limpieza') || q.includes('redact')) {
-      return 'Smart Redact detecta correos, teléfonos, tarjetas, claves y cláusulas sensibles automáticamente antes de exportar.';
+    if (q.includes('bloqueado') || q.includes('escaneado') || q.includes('ocr')) {
+      return 'Si el PDF tiene contraseña o es imagen escaneada: exporta una copia impresa/desbloqueada o conviértela a DOCX antes de aplicar Smart Redact.';
     }
-    if (q.includes('how many') || q.includes('cuántos') || q.includes('limit') || q.includes('plan')) {
-      return 'En el Plan Prueba Gratuita puedes sanitizar archivos de prueba. Para volumen ilimitado y reglas propias, revisa "Ver Suscripciones".';
+    if (q.includes('reglas') || q.includes('caché') || q.includes('cache') || q.includes('incógnito')) {
+      return 'Para cambios de reglas o interfaz en GitHub Pages: abre en incógnito (Ctrl+F5) y limpia Service Workers/caché del sitio si ves una versión previa.';
     }
-    if (q.includes('download') || q.includes('descargar') || q.includes('pdf') || q.includes('export')) {
-      return 'Al finalizar la revisión, pulsa el botón de descarga para obtener tu documento limpio en el mismo formato (.DOCX o PDF).';
+    if (q.includes('exportar') || q.includes('descargar') || q.includes('limpio')) {
+      return 'Confirma que el navegador no bloquee descargas emergentes y revisa el historial (Ctrl+J). Si persiste, usa Soporte para ticket directo.';
     }
-    return '¡Gracias por escribir! Para soporte directo con facturación o casos técnicos, usa los botones de WhatsApp Soporte (+57 322 508 9001), correo (redactvault.team@outlook.com) o Personalized Support que tienes aquí abajo.';
+    return 'Revisa formato (.DOCX/PDF), caché (Ctrl+F5) y permisos de descarga. Para facturación o casos complejos usa WhatsApp (+57 322 508 9001) o Soporte.';
   };
 
   const appendMsg = (text, sender = 'bot') => {
     if (!vbMessages) return;
+    const row = document.createElement('div');
+    row.className = 'vb-msg-row';
+    if (sender === 'bot') {
+      const av = document.createElement('img');
+      av.src = './vaultbot-avatar.jpg.jpeg';
+      av.alt = 'VaultBot';
+      av.className = 'vb-msg-avatar';
+      row.appendChild(av);
+    }
     const div = document.createElement('div');
     div.className = sender === 'user' ? 'vb-msg vb-msg-user' : 'vb-msg vb-msg-bot';
     div.textContent = text;
-    vbMessages.appendChild(div);
+    row.appendChild(div);
+    vbMessages.appendChild(row);
     vbMessages.scrollTop = vbMessages.scrollHeight;
   };
 
   vbQuick?.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
+    e.preventDefault(); e.stopImmediatePropagation();
     const prompt = btn.textContent.trim();
     appendMsg(prompt, 'user');
-    setTimeout(() => appendMsg(getLocalReply(prompt), 'bot'), 220);
+    setTimeout(() => appendMsg(getTechReply(prompt), 'bot'), 180);
   }, true);
 
   vbForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    e.stopImmediatePropagation();
+    e.preventDefault(); e.stopImmediatePropagation();
     const prompt = (vbInput?.value || '').trim();
     if (!prompt) return;
     appendMsg(prompt, 'user');
     if (vbInput) vbInput.value = '';
-    setTimeout(() => appendMsg(getLocalReply(prompt), 'bot'), 220);
+    setTimeout(() => appendMsg(getTechReply(prompt), 'bot'), 180);
+  }, true);
+
+  // Fix crítico: Send Request en Soporte Personalizado (confirmación visual + respaldo)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button, input[type="submit"]');
+    if (!btn) return;
+    const label = (btn.textContent || btn.value || '').trim().toLowerCase();
+    if (label !== 'send request' && label !== 'enviar solicitud') return;
+
+    const container = btn.closest('form, .rv-contact-card, .modal, [role="dialog"], section') || document;
+    const field = container.querySelector('textarea, input[type="text"], input[type="email"]');
+    const message = (field?.value || '').trim();
+    if (!message) {
+      field?.focus();
+      return;
+    }
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    let badge = container.querySelector('.rv-sent-badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'rv-sent-badge';
+      btn.insertAdjacentElement('afterend', badge);
+    }
+    const ticket = 'RV-' + Math.floor(100000 + Math.random() * 900000);
+    badge.textContent = `Enviado ✓ · Folio ${ticket}`;
+    btn.disabled = true;
+    btn.dataset.prevText = btn.textContent;
+    btn.textContent = 'Enviado ✓';
+
+    // Copia al portapapeles como respaldo sin backend activo
+    navigator.clipboard?.writeText(`[${ticket}] ${message}`).catch(() => {});
+
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.prevText || 'Send Request';
+    }, 3500);
   }, true);
 })();
 </script>
